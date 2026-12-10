@@ -47,8 +47,7 @@ export default function AboutRepo() {
   const handleClose = () => {
     setOpen(false);
     setTimeout(() => {
-      window.location.href =
-        returnType === "dashboard" ? "/clients/main" : "/clients/content";
+      window.location = document.referrer;
     });
   };
 

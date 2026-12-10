@@ -38,7 +38,6 @@ export default function DeleteBook() {
   const path = repoPathQuery.get("repoPath");
   const typePageQuery = new URLSearchParams(query[2]);
   const typeDelete = typePageQuery.get("type");
-  const returnType = typePageQuery.get("returnTypePage");
   const [noBookSelected, setNoBookSelected] = useState(false);
   const confirmationRef = useRef(null);
 
@@ -73,20 +72,12 @@ export default function DeleteBook() {
     }
   }, [open]);
 
-  const handleClose = () => {
-    if (returnType === "dashboard") {
-      window.location.href = "/clients/main";
-    } else {
-      window.location.href = "/clients/content";
-    }
-  };
-
-  const handleCloseCreate = async () => {
-    await postJson(`/api/burrito/metadata/remake-ingredients/${repoPath}`);
+  const handleClose = async () => {
     setOpen(false);
+    await postJson(`/api/burrito/metadata/remake-ingredients/${repoPath}`);
     setTimeout(() => {
-      window.location.href = "/clients/content";
-    }, 500);
+      window.location = document.referrer;
+    }, 300);
   };
 
   const handleDelete = async () => {
@@ -109,7 +100,7 @@ export default function DeleteBook() {
           variant: "success",
         },
       );
-      handleCloseCreate();
+      await handleClose();
     } else {
       setErrorMessage(
         `${doI18n("pages:core-contenthandler-generic:book_delete_error", i18nRef.current)}: ${

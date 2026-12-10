@@ -17,14 +17,12 @@ export function ExportBurrito() {
   const params = new URLSearchParams(query);
 
   const repoPath = params.get("repoPath");
-  const returnTypePage = params.get("returnTypePage");
 
   const handleClose = () => {
-    if (returnTypePage === "dashboard") {
-      window.location.href = "/clients/main";
-    } else {
-      window.location.href = "/clients/content";
-    }
+    setOpen(false);
+    setTimeout(() => {
+      window.location = document.referrer;
+    }, 300);
   };
 
   const exportBurrito = async () => {
